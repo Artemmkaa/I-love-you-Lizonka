@@ -1,0 +1,105 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(180deg, #ffe1ef, #ffd6e8);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Центрирование */
+.center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+/* Конверт */
+.envelope {
+    width: 90vw;
+    max-width: 340px;
+    height: 60vw;
+    max-height: 220px;
+    perspective: 1200px;
+}
+
+/* Общие стороны */
+.front,
+.back {
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backface-visibility: hidden;
+    transition: transform 1s ease;
+}
+
+/* Перед */
+.front {
+    background: linear-gradient(135deg, #ff8fbc, #ffb6d5);
+    color: #fff;
+    font-weight: 700;
+    font-size: clamp(22px, 6vw, 30px);
+    box-shadow: 0 20px 40px rgba(255, 105, 180, 0.45);
+}
+
+/* Зад */
+.back {
+    background: #fff;
+    transform: rotateY(180deg);
+    padding: 20px;
+}
+
+.message {
+    font-size: clamp(22px, 6vw, 36px);
+    color: #ff4f8b;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.25;
+}
+
+/* Анимация открытия */
+.envelope.open .front {
+    transform: rotateY(180deg);
+}
+
+.envelope.open .back {
+    transform: rotateY(360deg);
+}
+
+/* Сердечки */
+.heart {
+    position: absolute;
+    bottom: -30px;
+    color: #ff4f8b;
+    animation: flyUp linear forwards;
+    pointer-events: none;
+}
+
+/* love you */
+.love {
+    position: absolute;
+    bottom: -40px;
+    color: rgba(255, 79, 139, 0.6);
+    font-family: 'Segoe Script', cursive;
+    animation: flyUp linear forwards;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+@keyframes flyUp {
+    0% { transform: translateY(0) scale(1); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translateY(-130vh) scale(1.4); opacity: 0; }
+}
